@@ -1,5 +1,6 @@
 import { PathService } from '../path/path.service';
 import { BookChangesService } from '../../common/book-changes/book-changes.service';
+import { StoreAccessService } from '../store/store-access.service';
 import { libraryFilePolicy, readOnlyLibraryError } from '../../common/services/library-file-policy';
 import { ReadingAttemptEventsService } from '../user-book-status/reading-attempt-events.service';
 import {
@@ -411,6 +412,7 @@ export class BookService {
     @Optional() private readonly bookChanges?: BookChangesService,
     @Optional() private readonly jumpBucketsCache?: JumpBucketsCache,
     @Optional() private readonly userPreferences?: UserPreferencesService,
+    @Optional() private readonly storeAccess?: StoreAccessService,
   ) {
     this.appDataPath = this.config.get<string>('storage.appDataPath')!;
   }
@@ -694,8 +696,8 @@ export class BookService {
     try {
       await this.libraryService.verifyAccess(user, libraryId);
     } catch (error) {
-      if (error instanceof ForbiddenException) return false;
-      throw error;
+      if (!(error instanceof ForbiddenException)) throw error;
+      if (!(await this.storeAccess?.canReadBook(user.id, bookId))) return false;
     }
     if (!this.isSuperuser(user) && user.contentFilters) {
       return this.checkBookPassesContentFilters(bookId, user.contentFilters);
@@ -729,7 +731,11 @@ export class BookService {
   async verifyFileAccess(fileId: number, user: RequestUser): Promise<NonNullable<Awaited<ReturnType<BookRepository['findFileById']>>>> {
     const file = await this.bookRepo.findFileById(fileId);
     if (!file) throw new NotFoundException(`No file with id ${fileId}`);
-    await this.libraryService.verifyAccess(user, file.libraryId);
+    try {
+      await this.libraryService.verifyAccess(user, file.libraryId);
+    } catch (error) {
+      if (!(error instanceof ForbiddenException) || !(await this.storeAccess?.canReadBook(user.id, file.bookId))) throw error;
+    }
 
     if (!this.isSuperuser(user) && user.contentFilters) {
       const passes = await this.checkBookPassesContentFilters(file.bookId, user.contentFilters);

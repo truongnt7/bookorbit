@@ -1009,6 +1009,11 @@ describe('Authorization matrix (e2e)', () => {
           params: { id: '2147483000' },
           token: 'allPerms',
         },
+        [Permission.ManageStore]: {
+          method: 'GET',
+          path: '/store/manage/orders',
+          token: 'allPerms',
+        },
       };
 
       const failures: MatrixFailure[] = [];

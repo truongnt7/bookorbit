@@ -37,6 +37,12 @@ describe('verifyBookAccess', () => {
     await expect(service.verifyBookAccess(999999, { id: 23, contentFilters: null } as never)).rejects.toBeInstanceOf(NotFoundException);
   });
 
+  it('allows a published store entitlement when the library itself is hidden', async () => {
+    const { service } = build(7, new ForbiddenException('No access to this library'));
+    Object.assign(service, { storeAccess: { canReadBook: vi.fn().mockResolvedValue(true) } });
+    await expect(service.verifyBookAccess(1487, { id: 23, contentFilters: null } as never)).resolves.toBeUndefined();
+  });
+
   it('still allows a book in a library the caller can reach', async () => {
     const { service, libraryService } = build(7);
     await expect(service.verifyBookAccess(1487, { id: 23, contentFilters: null } as never)).resolves.toBeUndefined();

@@ -20,6 +20,7 @@ import { NarratorModule } from '../narrator/narrator.module';
 import { UserBookNoteModule } from '../user-book-note/user-book-note.module';
 import { PositionConverterModule } from '../position-converter/position-converter.module';
 import { UserBookStatusModule } from '../user-book-status/user-book-status.module';
+import { StoreModule } from '../store/store.module';
 import { UserPreferencesModule } from '../user-preferences/user-preferences.module';
 import { AudiobookEbookProgressSyncService } from './audiobook-ebook-progress-sync.service';
 import { DeliveryArtifactRepository } from './delivery-artifact.repository';
@@ -71,6 +72,7 @@ import { ReadingProgressService } from './reading-progress.service';
     AchievementModule,
     PositionConverterModule,
     UserPreferencesModule,
+    StoreModule,
   ],
   controllers: [BookController, ReadingAttemptController, ReadingProgressController],
   providers: [

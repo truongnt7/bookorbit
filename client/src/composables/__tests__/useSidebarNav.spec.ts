@@ -95,6 +95,7 @@ describe('sidebar nav registry', () => {
       'authors',
       'series',
       'genres',
+      'store',
       'annotations',
     ])
   })

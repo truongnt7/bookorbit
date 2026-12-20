@@ -1,4 +1,4 @@
-import { ForbiddenException, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { stat } from 'fs/promises';
 import type { Readable } from 'stream';
 import * as unzipper from 'unzipper';
@@ -7,6 +7,7 @@ import { XMLParser } from 'fast-xml-parser';
 import type { EpubBookInfo, EpubManifestItem, EpubMediaOverlayPlaylist, EpubSpineItem, EpubTocItem } from '@bookorbit/types';
 import { BookReadService } from '../../book/book-read.service';
 import { LibraryService } from '../../library/library.service';
+import { StoreAccessService } from '../../store/store-access.service';
 import type { RequestUser } from '../../../common/types/request-user';
 import { parseEpubNavigation } from '../../../common/utils/epub-xhtml.utils';
 import { buildEpubMediaOverlayPlaylist, cleanEpubZipPath, findEpubZipEntry } from './epub-media-overlay';
@@ -310,6 +311,7 @@ export class EpubService {
   constructor(
     private readonly bookReadService: BookReadService,
     private readonly libraryService: LibraryService,
+    @Optional() private readonly storeAccess?: StoreAccessService,
   ) {}
 
   async getBookInfo(bookId: number, fileId: number | undefined, user: RequestUser): Promise<EpubBookInfo> {
@@ -438,7 +440,11 @@ export class EpubService {
   private async resolveEpubFile(bookId: number, fileId: number | undefined, user: RequestUser): Promise<EpubFileResolution> {
     const libraryId = await this.bookReadService.findLibraryIdByBookId(bookId);
     if (libraryId === null) throw new NotFoundException(`Book ${bookId} not found`);
-    await this.libraryService.verifyAccess(user, libraryId);
+    try {
+      await this.libraryService.verifyAccess(user, libraryId);
+    } catch (error) {
+      if (!(error instanceof ForbiddenException) || !(await this.storeAccess?.canReadBook(user.id, bookId))) throw error;
+    }
     if (!user.isSuperuser && user.contentFilters && !(await this.bookReadService.checkBookPassesContentFilters(bookId, user.contentFilters))) {
       throw new NotFoundException(`Book ${bookId} not found`);
     }
