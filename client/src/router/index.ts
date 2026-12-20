@@ -760,6 +760,30 @@ export const routes: RouteRecordRaw[] = [
         meta: { titleRow: true, title: (to) => fallbackById('titles.tag', numericParam(to, 'id')) },
       },
       {
+        path: '/store',
+        name: 'store',
+        component: () => import('@/features/store/views/StoreView.vue'),
+        meta: { titleRow: true, title: () => t('titles.store') },
+      },
+      {
+        path: '/store/mine',
+        name: 'store-mine',
+        component: () => import('@/features/store/views/StoreMineView.vue'),
+        meta: { titleRow: true, title: () => t('titles.storeMine') },
+      },
+      {
+        path: '/store/manage',
+        name: 'store-manage',
+        component: () => import('@/features/store/views/StoreManageView.vue'),
+        meta: { titleRow: true, title: () => t('titles.storeManage'), requiredPermission: Permission.ManageStore },
+      },
+      {
+        path: '/store/:id',
+        name: 'store-listing',
+        component: () => import('@/features/store/views/StoreListingView.vue'),
+        meta: { titleRow: true, title: (to) => fallbackById('titles.storeListing', numericParam(to, 'id')) },
+      },
+      {
         path: '/discover',
         name: 'discover',
         component: () => import('@/features/discover/views/DiscoverView.vue'),

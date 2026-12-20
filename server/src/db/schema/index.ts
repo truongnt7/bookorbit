@@ -9,6 +9,7 @@ export * from './migration';
 export * from './libraries';
 export * from './library-docks';
 export * from './books';
+export * from './store';
 export * from './book-covers';
 export * from './book-duplicates';
 export * from './book-links';

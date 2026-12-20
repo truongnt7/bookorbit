@@ -5864,6 +5864,7 @@
         "book_request_auto_approve": "Auto-approve requests",
         "book_request_self_fulfill": "Download books directly",
         "manage_users": "Manage users",
+        "manage_store": "Manage store",
         "view_audit_log": "View audit log",
         "notification_access": "Notifications"
       },
@@ -13389,6 +13390,7 @@
       "series": "Series",
       "genres": "Genres",
       "discover": "Discover",
+      "store": "Store",
       "tools": "Tools",
       "libraries": "Libraries",
       "newLibrary": "New Library",
@@ -19900,6 +19902,10 @@
   },
   "titles": {
     "dashboard": "Dashboard",
+    "store": "Store",
+    "storeMine": "My materials",
+    "storeManage": "Manage store",
+    "storeListing": "Listing",
     "libraries": "Libraries",
     "opds": "OPDS",
     "koboSync": "Kobo Sync",
@@ -21592,6 +21598,60 @@
       "jump": "Jump through the chapter, 0% to 90%",
       "minimize": "Minimize the player",
       "help": "Show shortcuts"
+    }
+  },
+  "store": {
+    "title": "Learning materials and ebooks",
+    "subtitle": "Free and paid titles published by the store operator.",
+    "mine": "My materials",
+    "manage": "Manage store",
+    "search": "Search",
+    "searchBooks": "Search books in your libraries",
+    "allKinds": "All kinds",
+    "allAudiences": "All audiences",
+    "allAccess": "Free and paid",
+    "apply": "Apply filters",
+    "loading": "Loading the store",
+    "empty": "No published listings match these filters.",
+    "mineEmpty": "You have not added any materials yet.",
+    "previous": "Previous",
+    "next": "Next",
+    "back": "Back to store",
+    "noSummary": "No summary yet.",
+    "open": "Open",
+    "claim": "Add to my materials",
+    "order": "Request purchase",
+    "pendingOrder": "Your purchase request is waiting for confirmation.",
+    "publish": "Publish listing",
+    "unpublish": "Unpublish",
+    "summary": "Summary",
+    "selectedBook": "Selected book #{id}",
+    "pendingOrders": "Pending orders",
+    "noOrders": "No pending orders.",
+    "markPaid": "Mark paid",
+    "cancelOrder": "Cancel",
+    "listings": "Listings",
+    "userId": "User id",
+    "listingId": "Listing id",
+    "grant": "Grant access",
+    "price": "{price} VND",
+    "loadFailed": "Could not load the store.",
+    "claimFailed": "Could not add this listing.",
+    "orderFailed": "Could not create the order.",
+    "saveFailed": "Could not save the store change.",
+    "kind": {
+      "material": "Learning material",
+      "ebook": "Ebook",
+      "audiobook": "Audiobook"
+    },
+    "audience": {
+      "public": "Public",
+      "school": "School",
+      "both": "Public and school"
+    },
+    "access": {
+      "free": "Free",
+      "paid": "Paid"
     }
   }
 }

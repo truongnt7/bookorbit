@@ -125,6 +125,7 @@ import { StoryGuidesModule } from './modules/story-guides/story-guides.module';
 import { JobsModule } from './modules/jobs/jobs.module';
 import { SetupOverviewModule } from './modules/setup-overview/setup-overview.module';
 import { BulkRunsModule } from './modules/bulk-runs/bulk-runs.module';
+import { StoreModule } from './modules/store/store.module';
 
 @Module({
   imports: [
@@ -258,6 +259,7 @@ import { BulkRunsModule } from './modules/bulk-runs/bulk-runs.module';
     JobsModule,
     SetupOverviewModule,
     BulkRunsModule,
+    StoreModule,
     BookGenerationModule,
   ],
   providers: [

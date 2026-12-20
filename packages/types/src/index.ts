@@ -8,6 +8,7 @@ export * from "./display-preferences";
 export * from "./language";
 export * from "./locale";
 export * from "./permissions";
+export * from "./store";
 export * from "./content-filter";
 export * from "./discover";
 export * from "./metadata-preferences";

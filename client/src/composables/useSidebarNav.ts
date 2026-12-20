@@ -6,6 +6,7 @@ import {
   BarChart3,
   BookPlus,
   Compass,
+  Store,
   Highlighter,
   History,
   LayoutDashboard,
@@ -274,6 +275,14 @@ export const SIDEBAR_NAV_REGISTRY: readonly SidebarNavEntry[] = [
     to: { name: 'genres' },
     isActive: (route) => GENRE_ROUTE_NAMES.has(route.name as string),
     badge: browseBadge('genres'),
+  },
+  {
+    id: 'store',
+    labelKey: 'components.sidebar.store',
+    icon: Store,
+    zone: 'browse',
+    to: { name: 'store' },
+    isActive: (route) => routeNameStartsWith(route, 'store'),
   },
   {
     id: 'discover',

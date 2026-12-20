@@ -58,6 +58,7 @@ export const PERMISSION_GROUPS: PermissionGroup[] = [
       Permission.ManageMetadataConfig,
       Permission.ManageIcons,
       Permission.ManageUsers,
+      Permission.ManageStore,
       Permission.ViewUserActivity,
       Permission.ViewAuditLog,
       Permission.ManageAppSettings,

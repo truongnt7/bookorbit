@@ -35,6 +35,7 @@ export enum Permission {
   BookRequestAutoApprove = "book_request_auto_approve",
   BookRequestSelfFulfill = "book_request_self_fulfill",
   ManageUsers = "manage_users",
+  ManageStore = "manage_store",
   ViewUserActivity = "view_user_activity",
   ViewAuditLog = "view_audit_log",
 
@@ -72,6 +73,7 @@ export const PERMISSION_LABELS: Record<Permission, string> = {
   [Permission.BookRequestAutoApprove]: "Auto-approve requests",
   [Permission.BookRequestSelfFulfill]: "Download books directly",
   [Permission.ManageUsers]: "Manage users",
+  [Permission.ManageStore]: "Manage store",
   [Permission.ViewUserActivity]: "View user activity",
   [Permission.ViewAuditLog]: "View audit log",
   [Permission.NotificationAccess]: "Notifications",
